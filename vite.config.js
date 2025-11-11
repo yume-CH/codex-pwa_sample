@@ -8,10 +8,12 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.js',
       devOptions: { enabled: true },
-      workbox: {
-        // 通知用sw.jsをワークボックスに組み込む
-        runtimeCaching: [],
+      injectManifest: {
+        globPatterns: ['**/*.{js,css,html,ico,png,svg}']
       },
       manifest: {
         name: 'Push Notification PWA',
@@ -20,7 +22,9 @@ export default defineConfig({
         display: 'standalone',
         background_color: '#ffffff',
         theme_color: '#0078d7',
-        icons: []
+        icons: [
+          
+        ]
       }
     })
   ]

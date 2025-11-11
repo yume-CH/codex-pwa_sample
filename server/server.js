@@ -1,4 +1,3 @@
-// server/server.js
 import express from 'express';
 import webpush from 'web-push';
 import bodyParser from 'body-parser';
@@ -8,13 +7,9 @@ const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
-// 1️⃣ VAPIDキーを1回だけ作成して保存する
-// const vapidKeys = webpush.generateVAPIDKeys();
-// console.log(vapidKeys);
-
 const vapidKeys = {
-publicKey: 'BLXsy8VnTA2semNYYJb0y7vE6As-SL6o4dsAkMHOvtI9IAiMNJruybvFK4AkI__IMWNkEX5IlSstgFWnbbS3M-Y',
-privateKey: 'Dp4m07FyjVbkYJWpaFqJOA_wU1Pvt8wSi_ooPj-vGR4'
+  publicKey: 'BLXsy8VnTA2semNYYJb0y7vE6As-SL6o4dsAkMHOvtI9IAiMNJruybvFK4AkI__IMWNkEX5IlSstgFWnbbS3M-Y',
+  privateKey: 'Dp4m07FyjVbkYJWpaFqJOA_wU1Pvt8wSi_ooPj-vGR4'
 };
 
 webpush.setVapidDetails(
@@ -23,22 +18,45 @@ webpush.setVapidDetails(
   vapidKeys.privateKey
 );
 
-// 2️⃣ 通知送信用API
 app.post('/send-notification', async (req, res) => {
-  const { subscription } = req.body;
+  const { subscription } = req.body || {};
+  if (!subscription || !subscription.endpoint) {
+    return res.status(400).json({ message: 'subscription is missing' });
+  }
 
   const payload = JSON.stringify({
-    title: 'サーバー通知',
-    body: 'Node.jsサーバーから送られた通知です！',
+    title: '??????',
+    body: 'Node.js???????????????'
   });
 
   try {
-    await webpush.sendNotification(subscription, payload);
-    res.status(201).json({ message: '通知を送信しました！' });
+    const response = await webpush.sendNotification(subscription, payload);
+    const logMessage = `[push] success ${subscription.endpoint} status:${response.statusCode}`;
+    console.log(logMessage);
+
+    res.status(201).json({
+      message: '???????????',
+      pushServiceResponse: {
+        statusCode: response.statusCode,
+        headers: response.headers,
+        body: response.body?.toString()
+      }
+    });
   } catch (error) {
-    console.error('通知エラー:', error);
-    res.sendStatus(500);
+    const errorBody = error.body ? error.body.toString() : undefined;
+    console.error('[push] error', {
+      statusCode: error.statusCode,
+      headers: error.headers,
+      body: errorBody,
+      stack: error.stack
+    });
+
+    res.status(500).json({
+      message: '????????????',
+      statusCode: error.statusCode,
+      body: errorBody
+    });
   }
 });
 
-app.listen(3000, () => console.log('🚀 Server running on http://localhost:3000'));
+app.listen(3000, () => console.log('?? Server running on http://localhost:3000'));
