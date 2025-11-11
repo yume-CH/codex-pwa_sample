@@ -1,16 +1,81 @@
-# React + Vite
+# 運動習慣促進アプリ（PWAサンプル）
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+忙しい人でも継続できる運動習慣をサポートするスマートフォン向けヘルスケアPWAの試作リポジトリです。React + Vite をベースに、ローカル保存を中心とした軽量構成と通知機能の検証を目的としています。
 
-Currently, two official plugins are available:
+## 📌 プロジェクト概要
+- **プロジェクト名**：運動習慣を促進するスマホ向けヘルスケアアプリ開発
+- **目的**：手軽に続けられる運動記録と可視化の仕組みを提供し、健康意識と自己管理力を高める
+- **ターゲット**：忙しい社会人・学生など、運動習慣を身につけたいスマートフォンユーザー
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+要件の詳細は `docs/requirements.md`（今後追加予定）に整理します。本READMEはアプリのセットアップと開発の進め方に焦点を当てています。
 
-## React Compiler
+## ✨ 想定機能（開発目標）
+| レベル | 主な要素 |
+| :-- | :-- |
+| 及第点 | 運動記録、ローカル保存、目標設定・達成可視化 |
+| 成功 | プロフィール入力からのカロリー算出、おすすめ運動、グラフ／ストリーク表示 |
+| 大成功 | ブラウザ通知によるリマインド、週・月履歴、モダンで直感的なUI |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+現時点では通知ボタンなどPWA機能の検証コンポーネントが中心です。順次、運動記録や可視化コンポーネントを追加予定です。
 
-## Expanding the ESLint configuration
+## 🏗️ 技術スタック
+- **フロントエンド**：React 18 + Vite 5
+- **スタイリング**：CSS Modules / Tailwind CSS（導入予定）
+- **データ保存**：ブラウザ LocalStorage / IndexedDB（検討中）
+- **通知**：Service Worker + Web Push API
+- **可視化ライブラリ候補**：Recharts / Chart.js
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 📁 ディレクトリ構成
+```
+.
+├── public/              # PWA マニフェストやアイコン
+├── src/
+│   ├── App.jsx          # ルートコンポーネント
+│   ├── NotificationButton.jsx
+│   ├── PushButton.jsx
+│   ├── assets/
+│   ├── index.css
+│   └── main.jsx         # エントリポイント
+├── server/              # Web Push 通知検証用の簡易サーバー
+├── index.html
+├── package.json
+└── README.md
+```
+
+## 🚀 セットアップ
+1. 依存パッケージのインストール
+   ```bash
+   npm install
+   ```
+2. 開発サーバーの起動
+   ```bash
+   npm run dev
+   ```
+3. ブラウザで `http://localhost:5173` を開いて動作確認
+
+### PWA・通知の検証
+別ターミナルで下記を実行し、Web Push 通知エンドポイントを有効化します。
+```bash
+npm run server
+```
+
+## 🧪 主なスクリプト
+| コマンド | 説明 |
+| :-- | :-- |
+| `npm run dev` | Vite 開発サーバーを起動 |
+| `npm run build` | 本番ビルドを作成 |
+| `npm run preview` | ビルド済み成果物のプレビュー |
+| `npm run lint` | ESLint による静的解析 |
+| `npm run server` | Web Push 通知テスト用サーバーを起動 |
+
+## 🛠 今後のロードマップ
+- プロフィール入力フォームとカロリー算出ロジックの実装
+- 運動記録（CRUD）と履歴の可視化 UI
+- 目標設定・進捗バッジ・ストリーク演出
+- オフライン対応とブラウザ通知の最適化
+
+## 🤝 コントリビューション
+Issue / Pull Request は歓迎です。タスク着手前に要件定義書との整合性を確認し、UI の変更時はスクリーンショットを添付してください。
+
+## 📄 ライセンス
+本リポジトリのライセンスは未定です。利用・再配布を希望される場合はオーナーまでご連絡ください。
